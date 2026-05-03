@@ -1,0 +1,34 @@
+{
+  "name": "iot-terminal-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.10.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "dev:terminal": "tsx apps/terminal/src/index.tsx",
+    "mock-server": "tsx apps/mock-server/src/index.ts",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm -r test",
+    "test:watch": "pnpm -r test:watch",
+    "docker:build": "docker compose build",
+    "docker:typecheck": "docker compose run --rm workspace pnpm typecheck",
+    "docker:test": "docker compose run --rm test",
+    "docker:lint": "docker compose run --rm lint",
+    "docker:mock-server": "docker compose --profile runtime up mock-server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.26.0",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.0",
+    "vitest": "^3.1.3"
+  }
+}

@@ -1,0 +1,30 @@
+services:
+  workspace:
+    build:
+      context: .
+      target: workspace
+    image: iot-terminal-workspace
+    working_dir: /workspace
+    command: pnpm typecheck
+
+  lint:
+    image: iot-terminal-workspace
+    working_dir: /workspace
+    command: pnpm lint
+    profiles: ['ci']
+
+  test:
+    image: iot-terminal-workspace
+    working_dir: /workspace
+    command: pnpm test
+    profiles: ['ci']
+
+  mock-server:
+    image: iot-terminal-workspace
+    working_dir: /workspace
+    command: pnpm mock-server
+    environment:
+      MOCK_SERVER_PORT: 8787
+    ports:
+      - '8787:8787'
+    profiles: ['runtime']
