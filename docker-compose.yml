@@ -17,7 +17,6 @@ services:
     image: iot-terminal-workspace
     working_dir: /workspace
     command: pnpm test
-    profiles: ['ci']
 
   mock-server:
     image: iot-terminal-workspace
@@ -27,4 +26,12 @@ services:
       MOCK_SERVER_PORT: 8787
     ports:
       - '8787:8787'
-    profiles: ['runtime']
+
+  web:
+    image: iot-terminal-workspace
+    working_dir: /workspace
+    command: pnpm --filter @iot-terminal/web dev --host 0.0.0.0 --port 5173
+    depends_on:
+      - mock-server
+    ports:
+      - '5173:5173'

@@ -7,6 +7,9 @@
   "scripts": {
     "dev": "tsx scripts/dev.ts",
     "dev:terminal": "tsx apps/terminal/src/index.tsx",
+    "web": "tsx scripts/dev-web.ts",
+    "dev:web": "pnpm --filter @iot-terminal/web dev",
+    "dev:web-stack": "tsx scripts/dev-web.ts",
     "mock-server": "tsx apps/mock-server/src/index.ts",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
@@ -19,7 +22,8 @@
     "docker:typecheck": "docker compose run --rm workspace pnpm typecheck",
     "docker:test": "docker compose run --rm test",
     "docker:lint": "docker compose run --rm lint",
-    "docker:mock-server": "docker compose --profile runtime up mock-server"
+    "docker:mock-server": "docker compose up mock-server",
+    "docker:dev": "docker compose up web mock-server"
   },
   "devDependencies": {
     "@eslint/js": "^9.26.0",
